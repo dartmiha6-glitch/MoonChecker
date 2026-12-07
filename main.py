@@ -1,5 +1,7 @@
 
 from fastapi import FastAPI, Depends
+import models
+
 from database import Base, engine
 from security import verify_api_key
 
@@ -14,7 +16,8 @@ Base.metadata.create_all(bind=engine)
 def home():
     return {
         "name": "MoonChecker",
-        "status": "online"
+        "status": "online",
+        "version": "0.1.0"
     }
 
 @app.get("/health")
@@ -25,7 +28,4 @@ def health():
 def partner_status(
     authenticated: bool = Depends(verify_api_key)
 ):
-    return {
-        "authenticated": authenticated,
-        "message": "Partner API active"
-    }
+    return {"authenticated": authenticated}
